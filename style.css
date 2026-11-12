@@ -397,6 +397,77 @@ h1, h2, h3, h4, h5, h6 {
   width: fit-content;
 }
 
+.telemetry-badge-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #34d399;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
+  transition: var(--transition-fast);
+}
+
+.telemetry-badge-hero:hover {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: #34d399;
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
+}
+
+.copilot-badge-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  background: rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(6, 182, 212, 0.4);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-cyan-light);
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.25);
+  transition: var(--transition-fast);
+}
+
+.copilot-badge-hero:hover {
+  background: rgba(6, 182, 212, 0.2);
+  border-color: var(--accent-cyan-light);
+  transform: translateY(-2px);
+  box-shadow: var(--glow-cyan);
+}
+
+.copilot-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent-cyan);
+}
+
+.nav-telemetry-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #34d399;
+  font-family: var(--font-mono);
+  letter-spacing: 0.03em;
+}
+
 .pulse-dot {
   width: 8px;
   height: 8px;
