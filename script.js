@@ -145,6 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- 3. FLAGSHIP SHOWCASE TABS & SCREENSHOT SWITCHER ---
   const showcaseTabs = document.querySelectorAll('.showcase-tab');
+  const showcaseThumbs = document.querySelectorAll('.thumb-card');
   const showcaseImage = document.getElementById('showcase-image');
   const showcaseTitle = document.getElementById('showcase-title');
   const showcaseDesc = document.getElementById('showcase-desc');
@@ -172,22 +173,42 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  function switchShowcase(targetKey) {
+    if (!showcaseData[targetKey]) return;
+
+    showcaseTabs.forEach(t => {
+      if (t.getAttribute('data-target') === targetKey) t.classList.add('active');
+      else t.classList.remove('active');
+    });
+
+    showcaseThumbs.forEach(t => {
+      if (t.getAttribute('data-target') === targetKey) t.classList.add('active');
+      else t.classList.remove('active');
+    });
+
+    if (showcaseImage) {
+      showcaseImage.style.opacity = '0';
+      setTimeout(() => {
+        showcaseImage.src = showcaseData[targetKey].src;
+        showcaseImage.alt = showcaseData[targetKey].title;
+        if (showcaseTitle) showcaseTitle.textContent = showcaseData[targetKey].title;
+        if (showcaseDesc) showcaseDesc.textContent = showcaseData[targetKey].caption;
+        showcaseImage.style.opacity = '1';
+      }, 160);
+    }
+  }
+
   showcaseTabs.forEach(tab => {
     tab.addEventListener('click', () => {
-      showcaseTabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-
       const targetKey = tab.getAttribute('data-target');
-      if (showcaseData[targetKey] && showcaseImage) {
-        showcaseImage.style.opacity = '0';
-        setTimeout(() => {
-          showcaseImage.src = showcaseData[targetKey].src;
-          showcaseImage.alt = showcaseData[targetKey].title;
-          if (showcaseTitle) showcaseTitle.textContent = showcaseData[targetKey].title;
-          if (showcaseDesc) showcaseDesc.textContent = showcaseData[targetKey].caption;
-          showcaseImage.style.opacity = '1';
-        }, 180);
-      }
+      switchShowcase(targetKey);
+    });
+  });
+
+  showcaseThumbs.forEach(thumb => {
+    thumb.addEventListener('click', () => {
+      const targetKey = thumb.getAttribute('data-target');
+      switchShowcase(targetKey);
     });
   });
 
