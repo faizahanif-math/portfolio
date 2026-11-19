@@ -93,6 +93,7 @@
       <ul class="nav-links" id="nav-links">
         <li><a href="#home" class="nav-link active">Home</a></li>
         <li><a href="#flagship" class="nav-link">Flagship AI</a></li>
+        <li><a href="#bizchat" class="nav-link">BizChat AI</a></li>
         <li><a href="#projects" class="nav-link">Projects</a></li>
         <li><a href="#skills" class="nav-link">Skills</a></li>
         <li><a href="#experience" class="nav-link">Leadership</a></li>
@@ -229,8 +230,8 @@
           <div class="impact-label">Real-time Telemetry &amp; Anomaly Detection</div>
         </div>
         <div class="impact-item">
-          <div class="impact-num">5<span>+</span></div>
-          <div class="impact-label">Integrated Operational Modules</div>
+          <div class="impact-num">2<span>+</span></div>
+          <div class="impact-label">Production AI Platforms (BizChat &amp; Copilot)</div>
         </div>
         <div class="impact-item">
           <div class="impact-num">59<span>/100</span></div>
@@ -437,6 +438,39 @@
       </div>
 
       <div class="projects-grid">
+        <!-- Featured Project: BizChat AI -->
+        <div class="project-card project-card-featured" id="bizchat">
+          <div class="project-card-banner" onclick="openLightbox('images/bizchat-preview.jpg', 'BizChat AI — Enterprise Conversational Intelligence for C-Suite Decision Makers &amp; Financial Analysts')" title="Click for Fullscreen Preview">
+            <img src="images/bizchat-preview.jpg" alt="BizChat AI Platform" class="project-banner-img">
+            <span class="banner-badge"><span class="pulse-dot"></span> Live in Production</span>
+          </div>
+          <div>
+            <div class="card-top">
+              <span class="project-badge highlight-badge">Gemini Enterprise &bull; Strategic AI</span>
+              <svg width="24" height="24" style="color: var(--accent-cyan);"><use href="#icon-bot"/></svg>
+            </div>
+            <h3>BizChat AI — Enterprise AI Consultant</h3>
+            <p>
+              An enterprise-grade conversational AI platform engineered for C-suite decision-makers, financial analysts, growth leaders, and legal strategists. Powered by <strong>Gemini Enterprise</strong> with dynamic Executive Personas (Financial &amp; Investment Analyst, B2B GTM Launch Strategy, Margin Improvement Levers), risk mitigation, and executive export capabilities.
+            </p>
+            <div class="tech-stack-row">
+              <span class="tech-chip highlight">Gemini Enterprise</span>
+              <span class="tech-chip highlight">Conversational AI</span>
+              <span class="tech-chip">Financial Modeling</span>
+              <span class="tech-chip">Strategy Automation</span>
+              <span class="tech-chip">Vercel</span>
+            </div>
+            <div class="project-card-footer">
+              <a href="https://bizchat-ai-three.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                <svg><use href="#icon-external"/></svg> Launch BizChat AI
+              </a>
+              <button onclick="openBizChatModal()" class="btn btn-outline btn-sm">
+                💬 Test Live in Page
+              </button>
+            </div>
+          </div>
+        </div>
+
         <!-- Project 1: Academic & Relational Database Engineering -->
         <div class="project-card">
           <div>
@@ -756,6 +790,11 @@
             <svg width="16" height="16"><use href="#icon-bot"/></svg> Key Project Deliverables
           </div>
           <div style="margin-bottom: 18px;">
+            <div class="cv-item-title">BizChat AI — Enterprise Conversational Intelligence Consultant</div>
+            <div class="cv-item-sub">Gemini Enterprise &bull; Strategic Reasoning &bull; Financial Modeling &bull; Vercel</div>
+            <p class="cv-item-desc">Engineered an executive AI consultant for C-suite decision-makers and financial analysts, integrating Gemini Enterprise for multi-persona reasoning (Financial &amp; Investment Analyst, GTM Strategy, Margin Improvement Levers), risk mitigation, and executive export tools.</p>
+          </div>
+          <div style="margin-bottom: 18px;">
             <div class="cv-item-title">Industrial Decision Intelligence &amp; Risk Mitigation System</div>
             <div class="cv-item-sub">Python &bull; Streamlit &bull; PostgreSQL &bull; Gemini LLM</div>
             <p class="cv-item-desc">Developed an end-to-end telemetry system tracking factory risks across inventory, suppliers, production, delivery, and cost. Integrated an autonomous AI Copilot grounded in PostgreSQL telemetry with automated PDF report exports.</p>
@@ -934,6 +973,30 @@
       <button class="lightbox-close" id="lightbox-close" aria-label="Close modal">&times;</button>
       <img src="" alt="Fullscreen Screenshot Preview" class="lightbox-img" id="lightbox-img">
       <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- Floating BizChat AI Launcher -->
+  <button id="bizchat-launcher" onclick="openBizChatModal()" class="bizchat-float-btn" aria-label="Open BizChat AI">
+    <span class="pulse-dot"></span> 💬 Ask BizChat AI
+  </button>
+
+  <!-- BizChat AI Live Modal Drawer -->
+  <div class="bizchat-modal" id="bizchat-modal">
+    <div class="bizchat-window">
+      <div class="bizchat-window-header">
+        <div class="bizchat-window-title">
+          <h4>🤖 BizChat AI — Executive Intelligence Consultant</h4>
+          <span>🟢 Gemini Enterprise Active</span>
+        </div>
+        <div class="bizchat-window-actions">
+          <a href="https://bizchat-ai-three.vercel.app/" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="padding: 6px 12px; font-size: 12px;">
+            <svg width="12" height="12"><use href="#icon-external"/></svg> Full Screen
+          </a>
+          <button class="bizchat-close-btn" id="bizchat-close" aria-label="Close BizChat window">&times;</button>
+        </div>
+      </div>
+      <iframe src="about:blank" id="bizchat-iframe" class="bizchat-iframe" title="BizChat AI Live Interface" loading="lazy"></iframe>
     </div>
   </div>
 

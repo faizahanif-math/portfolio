@@ -1400,6 +1400,212 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
 }
 
+/* Featured Project Card (BizChat AI) */
+.project-card-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 32px;
+  align-items: center;
+  background: linear-gradient(145deg, rgba(16, 26, 56, 0.85), rgba(9, 15, 33, 0.95));
+  border: 1px solid var(--border-cyan);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), var(--glow-cyan);
+}
+
+.project-card-featured:hover {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(6, 182, 212, 0.4);
+}
+
+.project-card-banner {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #020409;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.project-banner-img {
+  width: 100%;
+  height: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-normal);
+}
+
+.project-card-banner:hover .project-banner-img {
+  transform: scale(1.03);
+}
+
+.banner-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(5, 8, 20, 0.85);
+  border: 1px solid var(--border-glow);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--accent-emerald);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(8px);
+}
+
+.highlight-badge {
+  background: rgba(6, 182, 212, 0.15) !important;
+  color: var(--accent-cyan-light) !important;
+  border-color: var(--border-cyan) !important;
+}
+
+@media (max-width: 900px) {
+  .project-card-featured {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Floating AI Chatbot Launcher Button */
+.bizchat-float-btn {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.95), rgba(99, 102, 241, 0.95));
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  z-index: 998;
+  box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4), 0 0 20px rgba(99, 102, 241, 0.3);
+  transition: var(--transition-normal);
+  backdrop-filter: blur(12px);
+}
+
+.bizchat-float-btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 15px 40px rgba(6, 182, 212, 0.6), 0 0 30px rgba(99, 102, 241, 0.5);
+}
+
+.bizchat-float-btn .pulse-dot {
+  background-color: #ffffff;
+  box-shadow: 0 0 10px #ffffff;
+}
+
+/* BizChat AI Live Modal Drawer */
+.bizchat-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(3, 5, 14, 0.88);
+  backdrop-filter: blur(16px);
+  z-index: 2100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.bizchat-modal.active {
+  display: flex;
+  opacity: 1;
+}
+
+.bizchat-window {
+  width: 100%;
+  max-width: 1180px;
+  height: 88vh;
+  background: #080d1e;
+  border: 1px solid var(--border-cyan);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9), var(--glow-cyan);
+  position: relative;
+}
+
+.bizchat-window-header {
+  padding: 12px 20px;
+  background: #0d1530;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bizchat-window-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bizchat-window-title h4 {
+  font-size: 15px;
+  margin: 0;
+  color: #ffffff;
+}
+
+.bizchat-window-title span {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--accent-cyan-light);
+  background: rgba(6, 182, 212, 0.12);
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(6, 182, 212, 0.25);
+}
+
+.bizchat-window-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bizchat-close-btn {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+  transition: var(--transition-fast);
+}
+
+.bizchat-close-btn:hover {
+  color: #ffffff;
+  background: rgba(239, 68, 68, 0.2);
+  border-color: #ef4444;
+}
+
+.bizchat-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #020409;
+}
+
 /* ===================================================================
    SKILLS MATRIX & TECH STACK
    =================================================================== */

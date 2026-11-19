@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const typewriterElement = document.getElementById('typewriter');
   const roles = [
     "AI Decision Intelligence Engineer",
+    "Creator of BizChat AI (Gemini Enterprise)",
     "Full-Stack Python & PostgreSQL Specialist",
     "Joint Secretary @ ZGDC (Google Developer Club)",
     "Industrial Risk & Telemetry Architect",
@@ -226,12 +227,14 @@ document.addEventListener('DOMContentLoaded', () => {
     lightboxModal.classList.add('active');
     document.body.style.overflow = 'hidden';
   }
+  window.openLightbox = openLightbox;
 
   function closeLightbox() {
     if (!lightboxModal) return;
     lightboxModal.classList.remove('active');
     document.body.style.overflow = '';
   }
+  window.closeLightbox = closeLightbox;
 
   if (showcaseTrigger) {
     showcaseTrigger.addEventListener('click', () => {
@@ -249,8 +252,41 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // --- BIZCHAT AI LIVE MODAL & IFRAME ---
+  const bizchatModal = document.getElementById('bizchat-modal');
+  const bizchatIframe = document.getElementById('bizchat-iframe');
+  const bizchatClose = document.getElementById('bizchat-close');
+
+  window.openBizChatModal = function() {
+    if (!bizchatModal) return;
+    if (bizchatIframe && (!bizchatIframe.src || bizchatIframe.src === "about:blank")) {
+      bizchatIframe.src = "https://bizchat-ai-three.vercel.app/";
+    }
+    bizchatModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.closeBizChatModal = function() {
+    if (!bizchatModal) return;
+    bizchatModal.classList.remove('active');
+    document.body.style.overflow = '';
+  };
+
+  if (bizchatClose) {
+    bizchatClose.addEventListener('click', window.closeBizChatModal);
+  }
+
+  if (bizchatModal) {
+    bizchatModal.addEventListener('click', (e) => {
+      if (e.target === bizchatModal) window.closeBizChatModal();
+    });
+  }
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'Escape') {
+      closeLightbox();
+      window.closeBizChatModal();
+    }
   });
 
   // --- 5. NAVBAR SCROLL & ACTIVE SPY ---
