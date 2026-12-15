@@ -105,6 +105,7 @@
         <div class="nav-telemetry-badge">
           <span class="pulse-dot"></span> LIVE TELEMETRY
         </div>
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Light/Dark Theme">☀️ Light</button>
         <button onclick="window.print()" class="btn btn-outline btn-sm btn-download">
           <svg><use href="#icon-download"/></svg> Resume
         </button>
@@ -230,8 +231,8 @@
           <div class="impact-label">Real-time Telemetry &amp; Anomaly Detection</div>
         </div>
         <div class="impact-item">
-          <div class="impact-num">2<span>+</span></div>
-          <div class="impact-label">Production AI Platforms (BizChat &amp; Copilot)</div>
+          <div class="impact-num">3<span>+</span></div>
+          <div class="impact-label">Production AI &amp; Math Platforms</div>
         </div>
         <div class="impact-item">
           <div class="impact-num">59<span>/100</span></div>
@@ -468,6 +469,35 @@
                 💬 Test Live in Page
               </button>
             </div>
+          </div>
+        </div>
+
+        <!-- Project: CGPA Studio (MATH 303 Real Analysis Artifact) -->
+        <div class="project-card" id="real-analysis">
+          <div>
+            <div class="card-top">
+              <span class="project-badge highlight-badge">MATH 303 &bull; Real Analysis</span>
+              <svg width="24" height="24" style="color: var(--accent-emerald);"><use href="#icon-chart"/></svg>
+            </div>
+            <h3>CGPA Studio — Real Analysis &amp; Predictive GPA</h3>
+            <p>
+              An interactive mathematical decision-support dashboard applying <strong>Real Analysis</strong> concepts: continuous linear score functions, step-function discontinuities at grade cutoffs, derivatives as rate-of-change, CGPA sequence limits as <em>n &rarr; &infin;</em>, and Extreme Value Theorem bounds.
+            </p>
+            <div class="tech-stack-row">
+              <span class="tech-chip highlight">Real Analysis</span>
+              <span class="tech-chip highlight">Sequences &amp; Limits</span>
+              <span class="tech-chip">Step Functions</span>
+              <span class="tech-chip">HTML5 Canvas</span>
+              <span class="tech-chip">JavaScript</span>
+            </div>
+          </div>
+          <div class="project-card-footer">
+            <a href="cgpa-studio.html" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+              <svg><use href="#icon-external"/></svg> Launch CGPA Studio
+            </a>
+            <button onclick="openCgpaModal()" class="btn btn-outline btn-sm">
+              📐 Test Live in Page
+            </button>
           </div>
         </div>
 
@@ -799,6 +829,11 @@
             <div class="cv-item-sub">Python &bull; Streamlit &bull; PostgreSQL &bull; Gemini LLM</div>
             <p class="cv-item-desc">Developed an end-to-end telemetry system tracking factory risks across inventory, suppliers, production, delivery, and cost. Integrated an autonomous AI Copilot grounded in PostgreSQL telemetry with automated PDF report exports.</p>
           </div>
+          <div style="margin-bottom: 18px;">
+            <div class="cv-item-title">CGPA Studio — MATH 303 Real Analysis &amp; Predictive GPA Tool</div>
+            <div class="cv-item-sub">Real Analysis &bull; Sequences &amp; Limits &bull; HTML5 Canvas &bull; JavaScript</div>
+            <p class="cv-item-desc">Built an interactive academic decision-support dashboard modeling continuous linear score functions, step-function discontinuities, derivatives as rate of change, and asymptotic CGPA sequence limits.</p>
+          </div>
           <div>
             <div class="cv-item-title">Relational Database &amp; Mathematical Modeling Systems</div>
             <div class="cv-item-sub">SQL &bull; RDBMS &bull; Schema Normalization &bull; Algorithmic Optimization</div>
@@ -986,14 +1021,14 @@
     <div class="bizchat-window">
       <div class="bizchat-window-header">
         <div class="bizchat-window-title">
-          <h4>🤖 BizChat AI — Executive Intelligence Consultant</h4>
-          <span>🟢 Gemini Enterprise Active</span>
+          <h4 id="modal-app-title">🤖 BizChat AI — Executive Intelligence Consultant</h4>
+          <span id="modal-app-badge">🟢 Gemini Enterprise Active</span>
         </div>
         <div class="bizchat-window-actions">
-          <a href="https://bizchat-ai-three.vercel.app/" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="padding: 6px 12px; font-size: 12px;">
+          <a href="https://bizchat-ai-three.vercel.app/" id="modal-app-external" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="padding: 6px 12px; font-size: 12px;">
             <svg width="12" height="12"><use href="#icon-external"/></svg> Full Screen
           </a>
-          <button class="bizchat-close-btn" id="bizchat-close" aria-label="Close BizChat window">&times;</button>
+          <button class="bizchat-close-btn" id="bizchat-close" aria-label="Close modal">&times;</button>
         </div>
       </div>
       <iframe src="about:blank" id="bizchat-iframe" class="bizchat-iframe" title="BizChat AI Live Interface" loading="lazy"></iframe>

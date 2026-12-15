@@ -4,6 +4,34 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
+  // --- 0. THEME TOGGLE (DARK / LIGHT) ---
+  const themeToggleBtn = document.getElementById('theme-toggle');
+  const rootEl = document.documentElement;
+  const savedTheme = localStorage.getItem('faiza_portfolio_theme');
+
+  function applyTheme(theme) {
+    if (theme === 'light') {
+      rootEl.setAttribute('data-theme', 'light');
+      if (themeToggleBtn) themeToggleBtn.innerHTML = '🌙 Dark';
+    } else {
+      rootEl.removeAttribute('data-theme');
+      if (themeToggleBtn) themeToggleBtn.innerHTML = '☀️ Light';
+    }
+  }
+
+  if (savedTheme) {
+    applyTheme(savedTheme);
+  }
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const isLight = rootEl.getAttribute('data-theme') === 'light';
+      const nextTheme = isLight ? 'dark' : 'light';
+      applyTheme(nextTheme);
+      localStorage.setItem('faiza_portfolio_theme', nextTheme);
+    });
+  }
+
   // --- 1. TYPEWRITER EFFECT ---
   const typewriterElement = document.getElementById('typewriter');
   const roles = [
@@ -252,16 +280,30 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- BIZCHAT AI LIVE MODAL & IFRAME ---
+  // --- BIZCHAT AI & REAL ANALYSIS LIVE MODAL ---
   const bizchatModal = document.getElementById('bizchat-modal');
   const bizchatIframe = document.getElementById('bizchat-iframe');
   const bizchatClose = document.getElementById('bizchat-close');
+  const modalTitleEl = document.getElementById('modal-app-title');
+  const modalBadgeEl = document.getElementById('modal-app-badge');
+  const modalExternalEl = document.getElementById('modal-app-external');
 
   window.openBizChatModal = function() {
     if (!bizchatModal) return;
-    if (bizchatIframe && (!bizchatIframe.src || bizchatIframe.src === "about:blank")) {
-      bizchatIframe.src = "https://bizchat-ai-three.vercel.app/";
-    }
+    if (modalTitleEl) modalTitleEl.textContent = "🤖 BizChat AI — Executive Intelligence Consultant";
+    if (modalBadgeEl) modalBadgeEl.textContent = "🟢 Gemini Enterprise Active";
+    if (modalExternalEl) modalExternalEl.href = "https://bizchat-ai-three.vercel.app/";
+    if (bizchatIframe) bizchatIframe.src = "https://bizchat-ai-three.vercel.app/";
+    bizchatModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.openCgpaModal = function() {
+    if (!bizchatModal) return;
+    if (modalTitleEl) modalTitleEl.textContent = "∑ CGPA Studio — MATH 303 Real Analysis";
+    if (modalBadgeEl) modalBadgeEl.textContent = "📐 Interactive Calculus & Limits";
+    if (modalExternalEl) modalExternalEl.href = "cgpa-studio.html";
+    if (bizchatIframe) bizchatIframe.src = "cgpa-studio.html";
     bizchatModal.classList.add('active');
     document.body.style.overflow = 'hidden';
   };

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Student Performance &amp; CGPA Prediction Tool</title>
+<meta name="claude:search" content="A polished dashboard for students to calculate course scores, grades, semester GPA and CGPA out of 4.00, then predict future CGPA. Dark emerald and gold look with sidebar pages, live charts, a target planner and a Real Analysis explainer for a university project.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071f1a;--bg2:#0b291f;--card:#0f2c24;--card2:#143a30;--gold:#c9ac6a;--gold2:#e3cd96;--ink:#f4f0e6;--mute:#a9bdb2;--line:rgba(201,172,106,.22);--ok:#7fd1a0;--bad:#f0a29f;--inp:#0a241d;--em:#5fc7a0;--btn:#12251f;
+--hd:'Fraunces',Georgia,'Times New Roman',serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#f2f0e8;--bg2:#e9e6da;--card:#fff;--card2:#f7f4ea;--gold:#9a7a33;--gold2:#7a5f22;--ink:#12302a;--mute:#566b62;--line:rgba(18,48,42,.16);--ok:#1d7a4a;--bad:#b3413d;--inp:#f3f1ea;--em:#0f6b52;--btn:#fff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:'Figtree',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.5;background:radial-gradient(circle at 85% 0,rgba(201,172,106,.09),transparent 26rem),radial-gradient(circle at 10% 90%,rgba(25,100,78,.22),transparent 30rem),var(--bg);min-height:100vh}
+:root[data-theme="light"] body{background:var(--bg)}
+button,input,select{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.side{position:fixed;inset:0 auto 0 0;width:236px;padding:20px 12px;display:flex;flex-direction:column;background:var(--bg2);border-right:1px solid var(--line);z-index:20}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 8px 18px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.mark{width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold2);font:600 24px var(--hd);flex:none}
+.brand b{display:block;font:700 15px var(--hd)}.brand small{color:var(--gold);font-size:11px;letter-spacing:.06em}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav button{display:flex;gap:11px;align-items:center;border:1px solid transparent;background:none;color:var(--mute);padding:10px 11px;border-radius:10px;cursor:pointer;text-align:left;font-size:14px;white-space:nowrap}
+.nav button i{font:normal 600 16px var(--hd);width:22px;text-align:center;color:var(--gold)}
+.nav button:hover{color:var(--ink);background:rgba(201,172,106,.07)}
+.nav button.on{color:var(--ink);border-color:var(--line);background:linear-gradient(90deg,rgba(201,172,106,.18),rgba(201,172,106,.02));box-shadow:inset 3px 0 var(--gold)}
+.side .foot{margin-top:auto;display:grid;gap:8px}
+.main{margin-left:236px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;align-items:center;gap:14px;padding:16px 32px;background:var(--bg2);border-bottom:1px solid var(--line)}
+.top small{color:var(--gold);font-size:12px;letter-spacing:.05em}
+.top h1{margin:0;font:700 24px var(--hd)}
+.top .r{margin-left:auto;display:flex;gap:8px}
+.wrap{padding:26px 32px 56px;max-width:1180px}
+.page{display:none}.page.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin-bottom:18px;background:linear-gradient(115deg,rgba(201,172,106,.14),transparent 45%),var(--card2);display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.hero:before{content:"∑ ∫ ∞";position:absolute;right:150px;bottom:-14px;font:600 70px var(--hd);color:var(--gold);opacity:.1;letter-spacing:14px;pointer-events:none}
+.hero small{color:var(--gold);letter-spacing:.08em;font-size:12px}
+.hero h2{margin:6px 0;font:700 clamp(1.5rem,3.4vw,2.2rem)/1.15 var(--hd)}
+.hero h2 em{font-style:normal;color:var(--gold2)}
+.hero p{margin:0;color:var(--mute);max-width:52ch}
+.pill{position:relative;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;background:rgba(201,172,106,.1)}
+.pill.warn{color:var(--bad);border-color:var(--bad);background:rgba(240,162,159,.1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;display:flex;gap:12px;align-items:center;transition:.2s}
+.stat:hover{transform:translateY(-2px);border-color:var(--gold)}
+.ic{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold2);font:600 17px var(--hd);background:rgba(201,172,106,.08);flex:none}
+.stat span{color:var(--mute);font-size:12.5px;display:block}
+.stat b{font:700 24px/1.1 var(--hd)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.grid3{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:16px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;min-width:0}
+.grid2 .card,.grid3 .card{margin-bottom:0}
+.card h3{margin:0 0 2px;font:700 18px var(--hd)}
+.card .sub{margin:0 0 12px;color:var(--mute);font-size:13.5px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+canvas{width:100%;height:250px;display:block}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th{text-align:left;color:var(--gold2);font-size:11.5px;letter-spacing:.06em;font-weight:600;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+input,select{width:100%;max-width:130px;background:var(--inp);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 10px;caret-color:var(--gold)}
+input.t{max-width:190px}
+select{max-width:none;width:auto}
+input[type=range]{padding:0;max-width:none;accent-color:var(--gold);width:100%}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 0}
+label input{margin-top:5px}
+.btn{border:1px solid var(--line);background:var(--btn);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:500;transition:.18s}
+.btn:hover{border-color:var(--gold);color:var(--gold2)}
+.gold{background:linear-gradient(135deg,var(--gold),#a98a4a);color:#13241e;border-color:var(--gold);font-weight:700}
+.gold:hover{color:#13241e;filter:brightness(1.08)}
+.x{border:0;background:none;color:var(--bad);cursor:pointer;font-size:18px}
+.badge{display:inline-block;min-width:34px;text-align:center;padding:2px 9px;border-radius:8px;background:rgba(201,172,106,.16);color:var(--gold2);font-weight:700}
+.res{border:1px solid var(--line);border-radius:12px;padding:2px 14px;margin-top:6px}
+.res div{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);color:var(--mute);font-size:14px}
+.res div:last-child{border:0}.res strong{font:700 19px var(--hd);color:var(--gold2)}
+.note{margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(201,172,106,.08);border:1px solid var(--line);color:var(--mute);font-size:14px}
+.note b{color:var(--ink)}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.bar{height:9px;border-radius:9px;background:rgba(169,189,178,.14);border:1px solid var(--line);overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#19513f,var(--gold));transition:width .5s}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+.sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.sc div{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;background:var(--card2)}
+.sc span{font-size:12.5px;color:var(--mute)}.sc b{display:block;font:700 22px var(--hd);color:var(--gold2)}.sc small{color:var(--mute);font-size:12px}
+.cn{border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:14px 0}
+.cn b{font:700 16px var(--hd);display:block;color:var(--gold2)}.cn p{margin:3px 0 0;color:var(--mute);font-size:14.5px}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sg div{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card2)}
+.sg b{color:var(--gold2);font-family:var(--hd);font-size:17px}
+.sg label{margin:6px 0 0;font-size:12px}.sg input{max-width:none}
+@media(max-width:900px){
+.side{position:sticky;inset:env(safe-area-inset-top,0px) auto auto auto;width:auto;flex-direction:row;align-items:center;padding:8px 10px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
+.brand{display:none}.nav{flex-direction:row}.side .foot{display:none}
+.main{margin-left:0}.top{position:static;padding:14px 16px}.wrap{padding:18px 14px 48px}
+.grid2,.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside class="side">
+<div class="brand"><div class="mark">∑</div><div><b>CGPA Studio</b><small>MATH 303 · REAL ANALYSIS</small></div></div>
+<nav class="nav" id="nav">
+<button class="on" data-p="dash"><i>⌂</i>Dashboard</button>
+<button data-p="score"><i>%</i>Course score</button>
+<button data-p="sem"><i>▦</i>Semester GPA</button>
+<button data-p="pred"><i>↗</i>CGPA prediction</button>
+<button data-p="math"><i>∫</i>Real Analysis</button>
+<button data-p="scale"><i>≡</i>Grade scale</button>
+</nav>
+<div class="foot"><button class="btn" id="reset">↺ Reset demo data</button></div>
+</aside>
+<main class="main">
+<header class="top"><div><small>Student performance and CGPA prediction</small><h1 id="ttl">Dashboard</h1></div>
+<div class="r"><button class="btn" id="theme">Light mode</button></div></header>
+<div class="wrap">
+
+<section class="page on" id="dash">
+<div class="hero"><div><small>YOUR ACADEMIC JOURNEY</small><h2>Know your grade. <em>Plan your CGPA.</em></h2><p>Enter your marks, see your results out of 4.00, and predict where your CGPA is heading.</p></div><div class="pill" id="pill">On track</div></div>
+<div class="stats">
+<div class="stat"><div class="ic">C</div><div><span>Current CGPA</span><b id="d1">–</b></div></div>
+<div class="stat"><div class="ic">S</div><div><span>Semesters completed</span><b id="d2">–</b></div></div>
+<div class="stat"><div class="ic">H</div><div><span>Total credit hours</span><b id="d3">–</b></div></div>
+<div class="stat"><div class="ic">G</div><div><span>Latest semester GPA</span><b id="d4">–</b></div></div>
+<div class="stat"><div class="ic">P</div><div><span>Predicted CGPA</span><b id="d5">–</b></div></div></div>
+<div class="grid2">
+<div class="card"><h3>CGPA progression</h3><p class="sub">Solid: your history. Dashed: where it heads.</p><canvas id="c1"></canvas></div>
+<div class="card"><h3>Semester GPA</h3><p class="sub">GPA of each finished semester (out of 4.00).</p><canvas id="c2"></canvas></div></div>
+<div class="card"><div class="head"><div><h3>Goal progress</h3><p class="sub">How close the predicted CGPA is to your target.</p></div><label style="margin:0">Target CGPA <input type="number" min="0" max="4" step="0.01" data-s="S" data-k="target"></label></div>
+<div class="bar"><i id="gb"></i></div><div class="note" id="gn"></div></div>
+</section>
+
+<section class="page" id="score">
+<div class="grid3">
+<div class="card"><h3>Assessments</h3><p class="sub">Weights should add up to 100. The last row is treated as the final exam.</p>
+<div class="scroll"><table><thead><tr><th>Assessment</th><th>Weight %</th><th>Marks got</th><th>Out of</th><th>Each mark adds</th></tr></thead><tbody id="tc"></tbody></table></div>
+<div id="wm" class="note" style="display:none"></div></div>
+<div class="card"><h3>Course result</h3><div class="res"><div>Weighted score<strong id="s1">–</strong></div><div>Grade<strong id="s2">–</strong></div><div>Grade points (out of 4.00)<strong id="s3">–</strong></div><div id="s4l">To next grade<strong id="s4">–</strong></div></div>
+<label>Attendance (%)<input type="number" min="0" max="100" data-s="S" data-k="att"></label><div class="note" id="am" style="padding:8px 12px;margin-top:8px"></div></div></div>
+<div class="grid2">
+<div class="card"><h3>Score to grade points</h3><p class="sub">A step function: the score changes smoothly, but the grade jumps at each cutoff. The gold dot is you.</p><canvas id="c3"></canvas></div>
+<div class="card"><h3>What do I need on the final?</h3><p class="sub">Drag to try a final exam mark, or pick a grade you want.</p>
+<label>Final exam marks: <b id="fv" style="color:var(--gold2)"></b><input type="range" id="fs" min="0" step="0.5" data-s="S" data-k="fin"></label>
+<div class="sc"><div><span>Score with it</span><b id="f1">–</b></div><div><span>Grade</span><b id="f2">–</b></div></div>
+<label>I want grade <select id="tg" data-s="S" data-k="tg"></select></label><div class="note" id="nd"></div></div></div>
+<div class="card"><h3>Add this course to my semester</h3><p class="sub">Sends the course and its score to the Semester GPA page.</p>
+<div class="row"><label style="margin:0">Course name<input class="t" type="text" data-s="S" data-k="cn"></label><label style="margin:0">Credit hours<input type="number" min="1" max="6" data-s="S" data-k="ch"></label><button class="btn gold" id="send">Add to semester</button></div><div id="sm" class="note" style="display:none"></div></div>
+</section>
+
+<section class="page" id="sem">
+<div class="grid3">
+<div class="card"><div class="head"><div><h3>This semester’s courses</h3><p class="sub">Marks are in percent. Grade and points come from your grade scale.</p></div><button class="btn gold" id="addc">+ Add course</button></div>
+<div class="scroll"><table><thead><tr><th>Course</th><th>Credits</th><th>Marks %</th><th>Grade</th><th>Points</th><th></th></tr></thead><tbody id="tcur"></tbody></table></div></div>
+<div class="card"><h3>Semester result</h3><div class="res"><div>Total credit hours<strong id="m1">–</strong></div><div>Semester GPA (out of 4.00)<strong id="m2">–</strong></div><div>Average marks<strong id="m3">–</strong></div><div>Predicted CGPA<strong id="m4">–</strong></div></div>
+<div class="note" id="m5"></div>
+<button class="btn gold" id="save" style="width:100%;margin-top:12px">Save as finished semester</button></div></div>
+</section>
+
+<section class="page" id="pred">
+<div class="grid3">
+<div class="card"><div class="head"><div><h3>Finished semesters</h3><p class="sub">GPA and credit hours of each one.</p></div><button class="btn gold" id="adds">+ Add semester</button></div>
+<div class="scroll"><table><thead><tr><th>Semester</th><th>GPA</th><th>Credits</th><th>CGPA after</th><th>Change</th><th></th></tr></thead><tbody id="tsem"></tbody></table></div></div>
+<div class="card"><h3>If I keep this GPA</h3><p class="sub">Every future semester gets the same GPA.</p>
+<label>Future GPA (0 to 4)<input type="number" min="0" max="4" step="0.05" data-s="S" data-k="fg"></label><label>Credits per semester<input type="number" min="1" max="30" data-s="S" data-k="fc"></label>
+<div class="note" id="lm"></div></div></div>
+<div class="card"><h3>CGPA sequence and its limit</h3><p class="sub">The dotted line is the limit the sequence approaches.</p><canvas id="c4" style="height:290px"></canvas></div>
+<div class="grid2">
+<div class="card"><h3>Scenarios for next semester</h3><p class="sub">Predicted CGPA after one more semester.</p><div class="sc" id="scn"></div></div>
+<div class="card"><h3>Target planner</h3><p class="sub">What GPA do I need next semester?</p><label>Target CGPA<input type="number" min="0" max="4" step="0.01" data-s="S" data-k="target"></label><div class="note" id="tp"></div></div></div>
+</section>
+
+<section class="page" id="math">
+<div class="card"><h3>The Real Analysis inside this tool</h3><p class="sub">Each feature is a real concept from the course.</p>
+<div class="cn"><b>Functions and continuity</b><p>Score = Σ wᵢ · (marksᵢ ÷ maxᵢ) is a continuous, linear function of the marks. A small change in marks gives a small change in score.</p></div>
+<div class="cn"><b>Discontinuity (step function)</b><p>Grade points jump at each cutoff, so the left-hand and right-hand limits differ there. That is why 79.9 and 80 can give different grades.</p></div>
+<div class="cn"><b>Derivative as rate of change</b><p>d(score) ÷ d(marks) = wᵢ ÷ maxᵢ. It shows which assessment gives the most score per extra mark.</p></div>
+<div class="cn"><b>Sequences and limits</b><p>CGPAₙ = Σ(GPAᵢ · creditsᵢ) ÷ Σ creditsᵢ is a sequence. Each new semester changes it less, and if the GPA stays at g then CGPAₙ → g as n → ∞.</p></div>
+<div class="cn"><b>Solving for a target</b><p>A target needs a linear equation for the unknown mark or GPA. If the answer is outside [0, max], the target cannot be reached. On a closed bounded interval the Extreme Value Theorem gives a best and worst case.</p></div>
+<div class="note"><b>Limitations.</b> This is an educational decision-support tool, not official advice. Grade scales, weights and rounding differ by university, and predictions assume future results stay as entered.</div></div>
+</section>
+
+<section class="page" id="scale">
+<div class="card"><div class="head"><div><h3>Grade scale</h3><p class="sub">Edit the minimum mark and grade points to match your university. The top grade is out of 4.00.</p></div><button class="btn" id="rs">Reset scale</button></div><div class="sg" id="gs"></div></div>
+</section>
+</div></main>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var F=function(v){return css('--'+v)};
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function f2(x){return (Math.round(x*100)/100).toFixed(2)}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function num(v){return parseFloat(v)||0}
+var SC0=[['A',80,4],['A-',75,3.67],['B+',70,3.33],['B',65,3],['B-',61,2.67],['C+',58,2.33],['C',54,2],['D',50,1],['F',0,0]];
+var D0={S:{target:3.5,att:82,fin:30,tg:0,cn:'Real Analysis',ch:3,fg:3.6,fc:18},
+comps:[{n:'Quizzes',w:10,g:8,m:10},{n:'Assignments',w:10,g:9,m:10},{n:'Midterm',w:30,g:21,m:30},{n:'Final exam',w:50,g:30,m:50}],
+sems:[{g:3.2,c:18},{g:3.4,c:18},{g:3.1,c:17},{g:3.6,c:18}],
+cur:[{n:'Real Analysis',c:3,m:82},{n:'Abstract Algebra',c:3,m:76},{n:'Probability',c:3,m:88},{n:'Numerical Methods',c:3,m:69}]};
+var S,comps,sems,cur,scale;
+function init(){var d=JSON.parse(JSON.stringify(D0));S=d.S;comps=d.comps;sems=d.sems;cur=d.cur;scale=JSON.parse(JSON.stringify(SC0));build();update()}
+function grade(m){var s=scale.slice().sort(function(a,b){return b[1]-a[1]});for(var i=0;i<s.length;i++)if(m>=s[i][1])return s[i];return s[s.length-1]}
+function score(){return comps.reduce(function(t,c){return t+(c.m>0?c.w*c.g/c.m:0)},0)}
+function cgN(n){var a=0,b=0;for(var i=0;i<n;i++){a+=sems[i].g*sems[i].c;b+=sems[i].c}return b?a/b:0}
+function cred(){return sems.reduce(function(a,s){return a+s.c},0)}
+function after(g,c){var C=cred();return (cgN(sems.length)*C+g*c)/(C+c)}
+function proj(k,g,c){var a=cgN(sems.length)*cred(),b=cred(),r=[];for(var j=0;j<k;j++){a+=g*c;b+=c;r.push(a/b)}return r}
+function semGpa(){var a=0,b=0;cur.forEach(function(s){a+=grade(s.m)[2]*s.c;b+=s.c});return {g:b?a/b:0,c:b,m:b?cur.reduce(function(t,s){return t+s.m*s.c},0)/b:0}}
+
+/* ---------- build tables ---------- */
+function build(){
+$('tc').innerHTML=comps.map(function(c,i){return '<tr><td>'+esc(c.n)+'</td><td><input type="number" min="0" data-s="comps" data-i="'+i+'" data-k="w" value="'+c.w+'"></td><td><input type="number" min="0" step="0.5" data-s="comps" data-i="'+i+'" data-k="g" value="'+c.g+'"></td><td><input type="number" min="1" data-s="comps" data-i="'+i+'" data-k="m" value="'+c.m+'"></td><td id="im'+i+'"></td></tr>'}).join('');
+$('tcur').innerHTML=cur.map(function(c,i){return '<tr><td><input class="t" type="text" data-s="cur" data-i="'+i+'" data-k="n" value="'+esc(c.n)+'"></td><td><input type="number" min="1" max="6" step="0.5" data-s="cur" data-i="'+i+'" data-k="c" value="'+c.c+'"></td><td><input type="number" min="0" max="100" step="0.5" data-s="cur" data-i="'+i+'" data-k="m" value="'+c.m+'"></td><td id="cg'+i+'"></td><td id="cp'+i+'"></td><td><button class="x" data-del="cur" data-i="'+i+'" aria-label="Remove course">×</button></td></tr>'}).join('');
+$('tsem').innerHTML=sems.map(function(s,i){return '<tr><td>Semester '+(i+1)+'</td><td><input type="number" min="0" max="4" step="0.01" data-s="sems" data-i="'+i+'" data-k="g" value="'+s.g+'"></td><td><input type="number" min="1" data-s="sems" data-i="'+i+'" data-k="c" value="'+s.c+'"></td><td id="sc'+i+'"></td><td id="sd'+i+'"></td><td><button class="x" data-del="sems" data-i="'+i+'" aria-label="Remove semester">×</button></td></tr>'}).join('');
+$('gs').innerHTML=scale.map(function(s,i){return '<div><b>'+s[0]+'</b><label>Minimum mark<input type="number" min="0" max="100" data-s="scale" data-i="'+i+'" data-k="1" value="'+s[1]+'"></label><label>Grade points<input type="number" min="0" max="4" step="0.01" data-s="scale" data-i="'+i+'" data-k="2" value="'+s[2]+'"></label></div>'}).join('');
+$('tg').innerHTML=scale.map(function(s,i){return '<option value="'+i+'">'+s[0]+' (from '+s[1]+')</option>'}).join('');$('tg').value=S.tg;
+document.querySelectorAll('[data-s="S"]').forEach(function(e){e.value=S[e.dataset.k]});$('fs').max=comps[comps.length-1].m;
+}
+document.addEventListener('input',function(e){var t=e.target,d=t.dataset;if(!d.s)return;var v=t.type==='text'?t.value:(t.tagName==='SELECT'?+t.value:Math.max(0,num(t.value)));
+ if(d.s==='S')S[d.k]=v;else if(d.s==='scale')scale[+d.i][+d.k]=v;else ({comps:comps,sems:sems,cur:cur})[d.s][+d.i][d.k]=v;update()});
+document.addEventListener('change',function(e){if(e.target.id==='tg'){S.tg=+e.target.value;update()}});
+document.addEventListener('click',function(e){var t=e.target;if(t.dataset.del){var a=({sems:sems,cur:cur})[t.dataset.del];if(a.length>1){a.splice(+t.dataset.i,1);build();update()}}});
+
+/* ---------- update ---------- */
+function update(){
+var s=score(),g=grade(s),W=comps.reduce(function(a,c){return a+c.w},0),sorted=scale.slice().sort(function(a,b){return a[1]-b[1]}),up=null;
+for(var i=0;i<sorted.length;i++)if(sorted[i][1]>s){up=sorted[i];break}
+$('s1').textContent=f2(s)+'%';$('s2').textContent=g[0];$('s3').textContent=f2(g[2]);
+$('s4l').firstChild.textContent=up?'To '+up[0]:'Top grade';$('s4').textContent=up?'+'+f2(up[1]-s)+'%':'✓';
+var wm=$('wm');wm.style.display=W===100?'none':'block';wm.innerHTML='<span class="bad">Weights add up to '+W+', not 100.</span> The score is only meaningful when they add up to 100.';
+comps.forEach(function(c,i){$('im'+i).textContent='+'+f2(c.m?c.w/c.m:0)+'% score'});
+var am=$('am');am.innerHTML=S.att<75?'<span class="bad">Attendance below 75%: you may not be allowed in the final.</span>':'<span class="ok">Attendance is fine.</span>';
+var f=comps[comps.length-1],others=s-(f.m?f.w*f.g/f.m:0),fs=Math.min(S.fin,f.m),fsc=others+f.w*fs/f.m;
+$('fs').max=f.m;$('fv').textContent=fs+' / '+f.m;$('f1').textContent=f2(fsc)+'%';$('f2').textContent=grade(fsc)[0];
+var t=scale[S.tg]||scale[0],need=(t[1]-others)/(f.w/f.m);
+$('nd').innerHTML=need<=0?'<b class="ok">'+t[0]+' is already secured</b> even with 0 on the final.':need>f.m?'<b class="bad">'+t[0]+' is not reachable.</b> You would need '+f2(need)+' out of '+f.m+', more than the maximum.':'For <b>'+t[0]+'</b> you need at least <b>'+f2(need)+' out of '+f.m+'</b> ('+f2(need/f.m*100)+'%) on the '+esc(f.n.toLowerCase())+'.';
+cur.forEach(function(c,i){var gr=grade(c.m);$('cg'+i).innerHTML='<span class="badge">'+gr[0]+'</span>';$('cp'+i).textContent=f2(gr[2])});
+var sg=semGpa(),pc=after(sg.g,sg.c),n=sems.length,cg=cgN(n);
+$('m1').textContent=sg.c;$('m2').textContent=f2(sg.g);$('m3').textContent=f2(sg.m)+'%';$('m4').textContent=f2(pc);
+$('m5').innerHTML='Your CGPA moves from <b>'+f2(cg)+'</b> to <b>'+f2(pc)+'</b> ('+(pc>=cg?'+':'')+f2(pc-cg)+').';
+sems.forEach(function(x,i){var c=cgN(i+1);$('sc'+i).textContent=f2(c);$('sd'+i).innerHTML=i?'<span class="'+(c>=cgN(i)?'ok':'bad')+'">'+(c>=cgN(i)?'+':'')+f2(c-cgN(i))+'</span>':'–'});
+$('d1').textContent=f2(cg);$('d2').textContent=n;$('d3').textContent=cred();$('d4').textContent=f2(sems[n-1].g);$('d5').textContent=f2(pc);
+var T=S.target,pct=T?Math.min(100,pc/T*100):0;$('gb').style.width=pct+'%';
+$('gn').innerHTML=pc>=T?'<b class="ok">Target reached.</b> Predicted CGPA '+f2(pc)+' is at or above '+f2(T)+'.':'You are <b>'+f2(T-pc)+'</b> CGPA points away from your target of '+f2(T)+'. See the Target planner in CGPA prediction.';
+$('pill').textContent=pc>=T?'On track':'Needs focus';$('pill').className='pill'+(pc>=T?'':' warn');
+var lim=S.fg,L=$('lm');L.innerHTML='With GPA <b>'+f2(lim)+'</b> every semester, your CGPA approaches <b>'+f2(lim)+'</b>. After 10 more semesters it is <b>'+f2(proj(10,lim,S.fc)[9])+'</b>.';
+$('scn').innerHTML=[2.5,3,3.5,4].map(function(v){var p=after(v,S.fc);return '<div><span>Next GPA '+f2(v)+'</span><b>'+f2(p)+'</b><small class="'+(p>=cg?'ok':'bad')+'">'+(p>=cg?'Improves CGPA':'Lowers CGPA')+'</small></div>'}).join('');
+var C=cred(),need2=(T*(C+S.fc)-cg*C)/S.fc;
+$('tp').innerHTML=need2<=0?'<b class="ok">Already safe.</b> Even a 0.00 GPA keeps you at '+f2(T)+' or more.':need2>4?'<b class="bad">Not reachable in one semester.</b> You would need '+f2(need2)+', but the maximum is 4.00. Spread it over several semesters.':'With '+S.fc+' credits next semester you need a GPA of <b>'+f2(need2)+'</b> to reach '+f2(T)+'.';
+draw()}
+
+/* ---------- charts ---------- */
+function cv(id){var c=$(id),w=c.clientWidth,h=c.clientHeight;if(!w)return null;var r=window.devicePixelRatio||1;c.width=w*r;c.height=h*r;var x=c.getContext('2d');x.scale(r,r);x.font='12px Figtree,system-ui,sans-serif';return {x:x,w:w,h:h,l:38,r:14,t:16,b:26}}
+function gy(o,v,a,b){return o.h-o.b-(v-a)/(b-a)*(o.h-o.t-o.b)}
+function gx(o,i,n){return o.l+(n>1?i/(n-1):.5)*(o.w-o.l-o.r)}
+function grid(o,a,b){var x=o.x;x.lineWidth=1;for(var i=0;i<=4;i++){var v=a+(b-a)*i/4,y=gy(o,v,a,b);x.strokeStyle=css('--line');x.beginPath();x.moveTo(o.l,y);x.lineTo(o.w-o.r,y);x.stroke();x.fillStyle=css('--mute');x.textAlign='right';x.fillText(Math.round(v*10)/10,o.l-7,y+4)}}
+function labels(o,L){var x=o.x;x.fillStyle=css('--mute');x.textAlign='center';var st=Math.ceil(L.length/8);L.forEach(function(t,i){if(i%st===0)x.fillText(t,gx(o,i,L.length),o.h-8)})}
+function dot(o,px,py,col,r){o.x.fillStyle=col;o.x.beginPath();o.x.arc(px,py,r||5,0,7);o.x.fill();o.x.strokeStyle=css('--card');o.x.lineWidth=2;o.x.stroke()}
+function lineChart(id,ser,L,a,b,limit){var o=cv(id);if(!o)return;var x=o.x,n=L.length;grid(o,a,b);labels(o,L);
+ if(limit!=null){x.setLineDash([2,4]);x.strokeStyle=css('--em');x.lineWidth=1.6;x.beginPath();x.moveTo(o.l,gy(o,limit,a,b));x.lineTo(o.w-o.r,gy(o,limit,a,b));x.stroke();x.setLineDash([]);x.fillStyle=css('--em');x.textAlign='right';x.fillText('limit '+f2(limit),o.w-o.r,gy(o,limit,a,b)-6)}
+ ser.forEach(function(s){var first=true;x.strokeStyle=css(s.c);x.lineWidth=2.6;x.setLineDash(s.d?[7,5]:[]);x.beginPath();s.v.forEach(function(v,i){if(v==null)return;var px=gx(o,i,n),py=gy(o,v,a,b);first?x.moveTo(px,py):x.lineTo(px,py);first=false});x.stroke();x.setLineDash([]);
+ if(s.area){var k0=s.v.findIndex(function(v){return v!=null}),k1=s.v.length-1;var gr=x.createLinearGradient(0,o.t,0,o.h-o.b);gr.addColorStop(0,'rgba(201,172,106,.28)');gr.addColorStop(1,'rgba(201,172,106,0)');x.fillStyle=gr;x.beginPath();x.moveTo(gx(o,k0,n),o.h-o.b);s.v.forEach(function(v,i){if(v!=null)x.lineTo(gx(o,i,n),gy(o,v,a,b))});x.lineTo(gx(o,k1,n),o.h-o.b);x.fill()}
+ if(s.dots)s.v.forEach(function(v,i){if(v!=null)dot(o,gx(o,i,n),gy(o,v,a,b),css(s.c))})})}
+function barChart(id,vals,L){var o=cv(id);if(!o)return;var x=o.x,n=vals.length;grid(o,0,4);labels(o,L);var bw=Math.min(54,(o.w-o.l-o.r)/n*.55);
+ vals.forEach(function(v,i){var cx=gx(o,i,n),y=gy(o,v,0,4),gr=x.createLinearGradient(0,y,0,o.h-o.b);gr.addColorStop(0,css('--gold'));gr.addColorStop(1,'rgba(25,100,78,.7)');x.fillStyle=gr;x.beginPath();x.roundRect?x.roundRect(cx-bw/2,y,bw,o.h-o.b-y,[7,7,0,0]):x.rect(cx-bw/2,y,bw,o.h-o.b-y);x.fill();x.fillStyle=css('--ink');x.textAlign='center';x.fillText(f2(v),cx,y-6)})}
+function stepChart(id){var o=cv(id);if(!o)return;var x=o.x,pts=scale.slice().sort(function(a,b){return a[1]-b[1]}),xs=function(v){return o.l+v/100*(o.w-o.l-o.r)};
+ grid(o,0,4);x.fillStyle=css('--mute');x.textAlign='center';[0,20,40,60,80,100].forEach(function(v){x.fillText(v,xs(v),o.h-8)});
+ x.strokeStyle=css('--gold');x.lineWidth=2.8;x.beginPath();var py=gy(o,pts[0][2],0,4);x.moveTo(xs(0),py);
+ pts.forEach(function(p,i){if(i){x.lineTo(xs(p[1]),py);py=gy(o,p[2],0,4);x.lineTo(xs(p[1]),py)}});x.lineTo(xs(100),py);x.stroke();
+ var s=Math.min(100,score());dot(o,xs(s),gy(o,grade(s)[2],0,4),css('--ok'),7)}
+function draw(){
+ var n=sems.length,L=[],h=[],p=[];for(var i=1;i<=n+4;i++)L.push('S'+i);
+ for(i=1;i<=n;i++)h.push(cgN(i));var pr=proj(4,S.fg,S.fc);
+ var v1=h.concat([null,null,null,null]),v2=[];for(i=0;i<n-1;i++)v2.push(null);v2.push(h[n-1]);v2=v2.concat(pr);
+ lineChart('c1',[{v:v1,c:'--gold',area:true,dots:true},{v:v2,c:'--em',d:true}],L,0,4);
+ barChart('c2',sems.map(function(s){return s.g}),sems.map(function(s,i){return 'S'+(i+1)}));
+ stepChart('c3');
+ var L2=[];for(i=1;i<=n+10;i++)L2.push('S'+i);var w1=h.concat(Array(10).fill(null)),w2=[];for(i=0;i<n-1;i++)w2.push(null);w2.push(h[n-1]);w2=w2.concat(proj(10,S.fg,S.fc));
+ lineChart('c4',[{v:w1,c:'--gold',area:true,dots:true},{v:w2,c:'--em',d:true}],L2,0,4,S.fg)}
+
+/* ---------- navigation and buttons ---------- */
+var titles={dash:'Dashboard',score:'Course score',sem:'Semester GPA',pred:'CGPA prediction',math:'Real Analysis',scale:'Grade scale'};
+$('nav').onclick=function(e){var b=e.target.closest('button');if(!b)return;document.querySelectorAll('#nav button').forEach(function(x){x.classList.toggle('on',x===b)});
+ document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.p)});$('ttl').textContent=titles[b.dataset.p];update();window.scrollTo(0,0)};
+$('send').onclick=function(){var s=score(),g=grade(s);cur.push({n:S.cn||'Course',c:S.ch||3,m:Math.round(s*10)/10});build();update();var m=$('sm');m.style.display='block';m.innerHTML='Added <b>'+esc(S.cn)+'</b> with score '+f2(s)+'% (grade '+g[0]+', '+f2(g[2])+' out of 4.00). Open Semester GPA to see the predicted CGPA.'};
+$('addc').onclick=function(){cur.push({n:'Course '+(cur.length+1),c:3,m:70});build();update()};
+$('adds').onclick=function(){sems.push({g:3.5,c:18});build();update()};
+$('save').onclick=function(){var g=semGpa();sems.push({g:Math.round(g.g*100)/100,c:g.c});build();update()};
+$('rs').onclick=function(){scale=JSON.parse(JSON.stringify(SC0));build();update()};
+$('reset').onclick=init;
+$('theme').onclick=function(){var r=document.documentElement,l=r.dataset.theme==='light';r.dataset.theme=l?'dark':'light';$('theme').textContent=l?'Light mode':'Dark mode';update()};
+window.addEventListener('resize',draw);
+init();
+</script>
+</body>
+</html>
