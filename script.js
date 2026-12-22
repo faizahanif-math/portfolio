@@ -433,4 +433,83 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast("Opening your email client to send message... ✉️");
     });
   }
+
+  // --- 9. MULTI-FORMAT CV EXPORT (PDF PORTRAIT, PDF LANDSCAPE, WORD .DOC) ---
+  window.downloadCV = function(format) {
+    if (format === 'pdf-portrait' || format === 'pdf-landscape') {
+      const orientation = format === 'pdf-landscape' ? 'landscape' : 'portrait';
+      let pageStyle = document.getElementById('dynamic-print-orientation');
+      if (!pageStyle) {
+        pageStyle = document.createElement('style');
+        pageStyle.id = 'dynamic-print-orientation';
+        document.head.appendChild(pageStyle);
+      }
+      pageStyle.textContent = `@page { size: ${orientation}; margin: 12mm; }`;
+      showToast(`Preparing ${orientation.toUpperCase()} PDF... 📄`);
+      setTimeout(() => window.print(), 150);
+      return;
+    }
+
+    if (format === 'word') {
+      const wordHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8">
+          <title>Faiza Hanif - Curriculum Vitae</title>
+          <style>
+            body { font-family: Calibri, Arial, sans-serif; color: #1e293b; line-height: 1.5; margin: 36px; }
+            h1 { font-size: 24pt; color: #0f172a; margin-bottom: 4px; }
+            .subtitle { font-size: 11pt; color: #4338ca; font-weight: bold; margin-bottom: 6px; }
+            .contact { font-size: 10pt; color: #475569; margin-bottom: 18px; border-bottom: 2px solid #4338ca; padding-bottom: 10px; }
+            h2 { font-size: 13pt; color: #4338ca; text-transform: uppercase; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin-top: 18px; margin-bottom: 8px; }
+            p, li { font-size: 10.5pt; color: #334155; }
+            ul { margin-top: 4px; padding-left: 18px; }
+            li { margin-bottom: 5px; }
+          </style>
+        </head>
+        <body>
+          <h1>Faiza Hanif</h1>
+          <div class="subtitle">AI Decision Intelligence Engineer &bull; Full-Stack Python &amp; PostgreSQL Specialist &bull; Joint Secretary @ ZGDC</div>
+          <div class="contact">
+            Email: faizahanif192@gmail.com | GitHub: github.com/faizahanif-math | LinkedIn: linkedin.com/in/faiza-hanif-b84561352 | Multan, Pakistan
+          </div>
+
+          <h2>Executive Profile</h2>
+          <p>AI Decision Intelligence Engineer &amp; Full-Stack Python Developer combining mathematical rigor (CASPAM, Bahauddin Zakariya University) with enterprise AI, PostgreSQL telemetry, and LLM grounding. Proven record of shipping production AI platforms, resolving critical software defects within a 24-hour SLA, and leading developer communities as Joint Secretary at ZGDC.</p>
+
+          <h2>Production Systems &amp; Impact Highlights</h2>
+          <ul>
+            <li><strong>BizChat AI:</strong> Enterprise conversational AI consultant built with Gemini Enterprise for C-suite financial &amp; strategic decision-making (bizchat-ai-three.vercel.app).</li>
+            <li><strong>Industrial Decision Intelligence:</strong> Real-time PostgreSQL telemetry &amp; Gemini LLM Copilot tracking plant health (59/100 index), inventory deficits, and supplier SLAs (faiza-industrial-dashboard.streamlit.app).</li>
+            <li><strong>CGPA Studio (MATH 303):</strong> Interactive Real Analysis &amp; predictive GPA dashboard modeling continuity, step-function discontinuities, derivatives, and sequence limits.</li>
+            <li><strong>Freelance &amp; Community:</strong> 24-hour bug-fix SLA on Zinn Hub &amp; Fiverr; Joint Secretary at ZGDC (Google Developer Club, CASPAM Chapter).</li>
+          </ul>
+
+          <h2>Education &amp; Credentials</h2>
+          <p><strong>Mathematics &amp; Computational Sciences</strong> &mdash; CASPAM, Bahauddin Zakariya University (BZU), Multan.<br>
+          Focus: Real Analysis, Discrete Mathematics, Numerical Optimization, and Relational Database Systems.</p>
+
+          <h2>Core Technical Stack</h2>
+          <p>
+            <strong>Languages:</strong> Python, SQL (PostgreSQL), JavaScript (ES6+), HTML5, CSS3<br>
+            <strong>AI &amp; Frameworks:</strong> Gemini Enterprise / LLM, OpenAI API, Streamlit, Pandas, NumPy, REST APIs<br>
+            <strong>Databases &amp; Tools:</strong> PostgreSQL, Relational Schema Design (BCNF), Git, GitHub, Vercel
+          </p>
+        </body>
+        </html>
+      `;
+      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Faiza_Hanif_CV.doc';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloading Faiza_Hanif_CV.doc (Word Format)... 📝");
+    }
+  };
 });

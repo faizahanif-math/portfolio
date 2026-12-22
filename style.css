@@ -1961,6 +1961,13 @@ h1, h2, h3, h4, h5, h6 {
   gap: 16px;
 }
 
+.cv-export-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .cv-candidate h3 {
   font-size: 28px;
   margin-bottom: 4px;

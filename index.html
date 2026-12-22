@@ -275,7 +275,7 @@
             <a href="https://youtu.be/EAoNXmUdILg" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
               📺 Watch Video Demo
             </a>
-            <a href="https://github.com/Faizahanif-math" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
+            <a href="https://github.com/faizahanif-math/industrial-decision-intelligence" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
               <svg><use href="#icon-github"/></svg> GitHub Specs
             </a>
           </div>
@@ -468,6 +468,9 @@
               <button onclick="openBizChatModal()" class="btn btn-outline btn-sm">
                 💬 Test Live in Page
               </button>
+              <a href="https://github.com/faizahanif-math/Bizchat-AI" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
+                <svg><use href="#icon-github"/></svg> GitHub
+              </a>
             </div>
           </div>
         </div>
@@ -576,7 +579,7 @@
             </div>
           </div>
           <div class="project-card-footer">
-            <a href="https://github.com/Faizahanif-math" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+            <a href="https://github.com/faizahanif-math/Math---Projects" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
               <svg><use href="#icon-github"/></svg> View Research
             </a>
           </div>
@@ -785,70 +788,57 @@
             <h3>Faiza Hanif</h3>
             <p>AI Decision Intelligence Engineer &bull; Full-Stack Python &bull; Joint Secretary @ ZGDC</p>
           </div>
-          <button onclick="window.print()" class="btn btn-primary">
-            <svg><use href="#icon-download"/></svg> Download My CV (PDF)
-          </button>
+          <div class="cv-export-bar">
+            <button onclick="downloadCV('pdf-portrait')" class="btn btn-primary btn-sm" title="Download or Print Vertical PDF">
+              <svg><use href="#icon-download"/></svg> PDF (Portrait)
+            </button>
+            <button onclick="downloadCV('pdf-landscape')" class="btn btn-outline btn-sm" title="Download or Print Horizontal PDF">
+              <svg><use href="#icon-download"/></svg> PDF (Landscape)
+            </button>
+            <button onclick="downloadCV('word')" class="btn btn-outline btn-sm" title="Download Editable Word Document">
+              📝 Word (.DOC)
+            </button>
+          </div>
         </div>
 
         <div class="cv-block">
           <div class="cv-block-title">
-            <svg width="16" height="16"><use href="#icon-zap"/></svg> Professional Summary
+            <svg width="16" height="16"><use href="#icon-zap"/></svg> Executive Profile
           </div>
-          <p class="cv-item-desc" style="font-size: 15px; line-height: 1.8;">
-            Dedicated and results-oriented Software Engineer specializing in Python, PostgreSQL, and AI-powered decision intelligence. Proven track record architecting enterprise-grade telemetry dashboards, diagnosing mission-critical software defects with a strict 24-hour turnaround SLA, and leading developer initiatives as Joint Secretary at ZGDC (Google Developer Club). Passionate about combining mathematical rigor with modern AI to mitigate enterprise operational risks.
+          <p class="cv-item-desc" style="font-size: 15px; line-height: 1.75;">
+            AI Decision Intelligence Engineer &amp; Full-Stack Python Developer combining mathematical rigor (CASPAM, Bahauddin Zakariya University) with enterprise AI, PostgreSQL telemetry, and LLM grounding. Proven record of shipping production AI platforms, resolving critical software defects within a 24-hour SLA, and leading developer communities as Joint Secretary at ZGDC.
           </p>
         </div>
 
         <div class="cv-block">
           <div class="cv-block-title">
-            <svg width="16" height="16"><use href="#icon-shield"/></svg> Experience &amp; Leadership
+            <svg width="16" height="16"><use href="#icon-bot"/></svg> Production Systems &amp; Impact Highlights
           </div>
-          <div style="margin-bottom: 18px;">
-            <div class="cv-item-title">Joint Secretary &bull; ZGDC (Google Developer Club)</div>
-            <div class="cv-item-sub">CASPAM Chapter &bull; 2024 &ndash; Present</div>
-            <p class="cv-item-desc">Leading community operations, organizing tech hackathons, and conducting technical seminars on Python and AI applications.</p>
-          </div>
-          <div>
-            <div class="cv-item-title">Freelance Software &amp; AI Developer</div>
-            <div class="cv-item-sub">Zinn Hub Store &bull; Fiverr &bull; 2024 &ndash; Present</div>
-            <p class="cv-item-desc">Delivering custom data visualization dashboards, backend database schema designs, and rapid bug fix services with a 24-hour delivery guarantee.</p>
-          </div>
+          <ul class="timeline-bullets" style="margin-bottom: 0;">
+            <li><strong>BizChat AI:</strong> Enterprise conversational AI consultant built with Gemini Enterprise for C-suite financial &amp; strategic decision-making (<a href="https://bizchat-ai-three.vercel.app/" target="_blank" rel="noopener">Live</a>).</li>
+            <li><strong>Industrial Decision Intelligence:</strong> Real-time PostgreSQL telemetry &amp; Gemini LLM Copilot tracking plant health (59/100 index), inventory deficits, and supplier SLAs (<a href="https://faiza-industrial-dashboard.streamlit.app" target="_blank" rel="noopener">Live</a>).</li>
+            <li><strong>CGPA Studio (MATH 303):</strong> Interactive Real Analysis &amp; predictive GPA dashboard modeling continuity, step-function discontinuities, derivatives, and sequence limits (<a href="cgpa-studio.html" target="_blank" rel="noopener">Live</a>).</li>
+            <li><strong>Freelance &amp; Community:</strong> 24-hour bug-fix SLA on Zinn Hub &amp; Fiverr; Joint Secretary at ZGDC (Google Developer Club, CASPAM Chapter).</li>
+          </ul>
         </div>
 
         <div class="cv-block">
           <div class="cv-block-title">
-            <svg width="16" height="16"><use href="#icon-bot"/></svg> Key Project Deliverables
+            <svg width="16" height="16"><use href="#icon-shield"/></svg> Education &amp; Credentials
           </div>
-          <div style="margin-bottom: 18px;">
-            <div class="cv-item-title">BizChat AI — Enterprise Conversational Intelligence Consultant</div>
-            <div class="cv-item-sub">Gemini Enterprise &bull; Strategic Reasoning &bull; Financial Modeling &bull; Vercel</div>
-            <p class="cv-item-desc">Engineered an executive AI consultant for C-suite decision-makers and financial analysts, integrating Gemini Enterprise for multi-persona reasoning (Financial &amp; Investment Analyst, GTM Strategy, Margin Improvement Levers), risk mitigation, and executive export tools.</p>
-          </div>
-          <div style="margin-bottom: 18px;">
-            <div class="cv-item-title">Industrial Decision Intelligence &amp; Risk Mitigation System</div>
-            <div class="cv-item-sub">Python &bull; Streamlit &bull; PostgreSQL &bull; Gemini LLM</div>
-            <p class="cv-item-desc">Developed an end-to-end telemetry system tracking factory risks across inventory, suppliers, production, delivery, and cost. Integrated an autonomous AI Copilot grounded in PostgreSQL telemetry with automated PDF report exports.</p>
-          </div>
-          <div style="margin-bottom: 18px;">
-            <div class="cv-item-title">CGPA Studio — MATH 303 Real Analysis &amp; Predictive GPA Tool</div>
-            <div class="cv-item-sub">Real Analysis &bull; Sequences &amp; Limits &bull; HTML5 Canvas &bull; JavaScript</div>
-            <p class="cv-item-desc">Built an interactive academic decision-support dashboard modeling continuous linear score functions, step-function discontinuities, derivatives as rate of change, and asymptotic CGPA sequence limits.</p>
-          </div>
-          <div>
-            <div class="cv-item-title">Relational Database &amp; Mathematical Modeling Systems</div>
-            <div class="cv-item-sub">SQL &bull; RDBMS &bull; Schema Normalization &bull; Algorithmic Optimization</div>
-            <p class="cv-item-desc">Engineered relational database models adhering to BCNF normalization standards, indexing high-cardinality telemetry records and implementing discrete algorithmic solvers.</p>
-          </div>
+          <div class="cv-item-title">Mathematics &amp; Computational Sciences</div>
+          <div class="cv-item-sub">CASPAM &bull; Bahauddin Zakariya University (BZU), Multan</div>
+          <p class="cv-item-desc" style="margin-bottom: 0;">Focus: Real Analysis, Discrete Mathematics, Numerical Optimization, and Relational Database Systems.</p>
         </div>
 
         <div class="cv-block" style="margin-bottom: 0;">
           <div class="cv-block-title">
             <svg width="16" height="16"><use href="#icon-code"/></svg> Core Technical Stack
           </div>
-          <p class="cv-item-desc">
-            <strong>Languages:</strong> Python, SQL (PostgreSQL), JavaScript, HTML5, CSS3<br>
-            <strong>Frameworks &amp; AI:</strong> Streamlit, Pandas, NumPy, Gemini LLM, OpenAI API, REST APIs<br>
-            <strong>Databases &amp; Tools:</strong> PostgreSQL, Relational DB Design, Git, GitHub, Vercel, VS Code
+          <p class="cv-item-desc" style="margin-bottom: 0;">
+            <strong>Languages:</strong> Python, SQL (PostgreSQL), JavaScript (ES6+), HTML5, CSS3<br>
+            <strong>AI &amp; Frameworks:</strong> Gemini Enterprise / LLM, OpenAI API, Streamlit, Pandas, NumPy, REST APIs<br>
+            <strong>Databases &amp; Tools:</strong> PostgreSQL, Relational Schema Design (BCNF), Git, GitHub, Vercel
           </p>
         </div>
       </div>
@@ -1036,9 +1026,9 @@
   </div>
 
   <!-- Toast Message -->
-  <div class="toast-msg" id="toast-msg">
+  <div class="toast-msg" id="toast-msg" aria-live="polite">
     <span>📋</span>
-    <span id="toast-text">Notification message</span>
+    <span id="toast-text"></span>
   </div>
 
   <!-- Scripts -->
